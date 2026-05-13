@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogiAI Extension</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>LogiAI Extension</h1>
+      <p>IA aplicada ao controle logístico e monitoramento de validade</p>
+    </div>
+    <span class="badge">Projeto de Extensão</span>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Cadastro de Produto</h2>
+      <p class="muted">Insira produtos para a IA classificar prioridade, risco e ação recomendada.</p>
+
+      <form id="productForm" class="grid">
+        <label>
+          Produto
+          <input id="name" type="text" placeholder="Ex: Creme hidratante" required />
+        </label>
+
+        <label>
+          Categoria
+          <input id="category" type="text" placeholder="Ex: Cosmético" required />
+        </label>
+
+        <label>
+          Quantidade
+          <input id="quantity" type="number" min="1" placeholder="Ex: 50" required />
+        </label>
+
+        <label>
+          Validade
+          <input id="expiry" type="date" required />
+        </label>
+
+        <label>
+          Saída mensal estimada
+          <input id="monthlyOutput" type="number" min="0" placeholder="Ex: 20" required />
+        </label>
+
+        <button type="submit">Analisar com IA</button>
+      </form>
+    </section>
+
+    <section class="stats">
+      <div class="stat">
+        <strong id="totalProducts">0</strong>
+        <span>Produtos</span>
+      </div>
+      <div class="stat danger">
+        <strong id="criticalProducts">0</strong>
+        <span>Críticos</span>
+      </div>
+      <div class="stat warning">
+        <strong id="attentionProducts">0</strong>
+        <span>Atenção</span>
+      </div>
+      <div class="stat ok">
+        <strong id="safeProducts">0</strong>
+        <span>Seguros</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="sectionHeader">
+        <div>
+          <h2>Análise Inteligente</h2>
+          <p class="muted">Classificação automática baseada em validade, quantidade e saída estimada.</p>
+        </div>
+        <button id="loadExample" class="secondary">Carregar exemplo</button>
+      </div>
+
+      <div class="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Produto</th>
+              <th>Qtd.</th>
+              <th>Validade</th>
+              <th>Dias</th>
+              <th>Risco</th>
+              <th>Recomendação da IA</th>
+            </tr>
+          </thead>
+          <tbody id="productTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Resumo para Evidência Acadêmica</h2>
+      <p id="academicSummary" class="summary">
+        Cadastre produtos para gerar uma análise automática.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    Desenvolvido para a disciplina Inteligência Artificial Para Devs — Ana Sobral Distribuidora.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
